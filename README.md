@@ -21,6 +21,7 @@ DB_PASSWORD=
 DB_PASS=
 DB_HOST=localhost
 DB_CHARSET=utf8
+WP_DEBUG=false  #set to "true" to enable WP_DEBUG and WP_DEBUG_LOG
 OBJ_CACHE=none  #options: memcached, redis
 ```
 

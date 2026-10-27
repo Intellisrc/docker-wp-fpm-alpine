@@ -11,6 +11,8 @@ ENV DB_PASS=pass
 ENV DB_SSL=false
 ENV DB_HOST=localhost
 ENV DB_CHARSET=utf8
+# Set to "true" to enable WP_DEBUG / WP_DEBUG_LOG
+ENV WP_DEBUG=false
 # Object cache options: "redis", "memcached" or "none"
 ENV OBJ_CACHE=none
 

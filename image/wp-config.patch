@@ -1,5 +1,5 @@
---- wp-config-sample.php	2025-12-23 11:30:49.811663935 +0900
-+++ wp-config-custom.php	2025-12-23 15:47:42.158084301 +0900
+--- wp-config-sample.php	2026-08-06 14:55:38.629100741 +0900
++++ wp-config-custom.php	2026-10-27 12:09:51.420249909 +0900
 @@ -1,4 +1,12 @@
  <?php
 +$ssl=HTTPS;
@@ -51,8 +51,8 @@
   * @link https://wordpress.org/support/article/debugging-in-wordpress/
   */
 -define( 'WP_DEBUG', false );
-+define( 'WP_DEBUG', true);
-+define( 'WP_DEBUG_LOG', true);
++define( 'WP_DEBUG', wp_debug_enabled);
++define( 'WP_DEBUG_LOG', wp_debug_enabled);
 +define( 'WP_DEBUG_DISPLAY', false );
 +
 +define( 'WP_CACHE', true );

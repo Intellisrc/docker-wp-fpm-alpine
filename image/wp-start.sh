@@ -90,6 +90,8 @@ if [[ $install == true ]]; then
 					sed -i "s/ 3306 / ${DB_PORT:-3306} /" $settings
 					# DB_SSL
 					sed -i "s/db_ssl_enabled/${DB_SSL}/" $settings
+					# WP_DEBUG (enabled only when the WP_DEBUG environment variable is "true")
+					sed -i "s/wp_debug_enabled/${WP_DEBUG:-false}/" $settings
 					# DB_CHARSET
 					sed -i "s/utf8/${DB_CHARSET}/" $settings
 					# WP_PREFIX
