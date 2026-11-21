@@ -1,5 +1,5 @@
 # Dockerfile for lighttpd
-FROM intellisrc/php8-fpm-alpine:3.24
+FROM intellisrc/php-fpm-alpine:edge
 EXPOSE 80
 VOLUME ["/var/www/wp-content"]
 
