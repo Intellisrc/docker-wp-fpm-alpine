@@ -105,7 +105,7 @@ $table_prefix = 'wp_';
 define( 'WP_DEBUG', wp_debug_enabled);
 define( 'WP_DEBUG_LOG', wp_debug_enabled);
 define( 'WP_DEBUG_DISPLAY', false );
-
+define( 'FS_METHOD', 'direct');
 define( 'WP_CACHE', true );
 
 /* Add any custom values between this line and the "stop editing" line. */

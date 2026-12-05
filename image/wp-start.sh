@@ -4,6 +4,10 @@ if [[ $PHP_MIN_WORKERS == "" ]]; then
 	echo "Unable to read environment"
 	exit 1
 fi
+# Give the lighttpd account its final IDs (WEB_UID:WEB_GID) before anything below is chowned to it.
+# php_start.sh applies them at the very end (through start.sh), which is too late for those files.
+# LIGHTTPD_UID is the legacy name of WEB_UID (same precedence as in php_start.sh).
+WEB_UID="${WEB_UID:-${LIGHTTPD_UID:-}}" /usr/local/bin/start.sh --set-ids || exit 1
 apk update
 apk upgrade
 case $OBJ_CACHE in
@@ -132,6 +136,12 @@ fi
 # Lock root:
 chown root:root /var/www/
 chown root:root /var/www/*
+web_owner="$(id -u lighttpd):$(id -g lighttpd)"
+if [[ "$(stat -c '%u:%g' /var/www/wp-content/)" != "$web_owner" ]]; then
+	# Sites created before the IDs were applied early enough
+	echo "Fixing wp-content ownership ($web_owner)..."
+	chown -R lighttpd:lighttpd /var/www/wp-content/
+fi
 chown lighttpd:lighttpd /var/www/wp-content/
 
 WP_CONF="/etc/lighttpd/lighttpd-wp.conf"
@@ -142,4 +152,4 @@ else
 fi
 
 # Executing PHP start.sh
-/usr/local/bin/start.sh
+/usr/local/bin/php_start.sh
