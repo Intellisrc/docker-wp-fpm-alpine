@@ -8,19 +8,16 @@ fi
 # php_start.sh applies them at the very end (through start.sh), which is too late for those files.
 # LIGHTTPD_UID is the legacy name of WEB_UID (same precedence as in php_start.sh).
 WEB_UID="${WEB_UID:-${LIGHTTPD_UID:-}}" /usr/local/bin/start.sh --set-ids || exit 1
-apk update
-apk upgrade
 case $OBJ_CACHE in
     "memcached" )
-        apk add --update --no-cache memcached php$PHP_VER-pecl-memcached
+        apk add memcached php$PHP_VER-pecl-memcached
         memcached -d -u lighttpd
     ;;
     "redis" )
-        apk add --update --no-cache redis
+        apk add redis
         redis-server &
     ;;
 esac
-rm -rf /var/cache/apk/*
 
 install=false
 if [[ -f /var/www/wp-config.php ]]; then
